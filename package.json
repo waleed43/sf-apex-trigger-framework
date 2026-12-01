@@ -1,0 +1,19 @@
+{
+  "name": "sf-apex-trigger-framework",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Apex Trigger Framework: one trigger per object, metadata/setting bypass, recursion control, unit of work and test data factory",
+  "scripts": {
+    "prettier": "prettier --write \"**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,xml,yaml,yml}\"",
+    "prettier:verify": "prettier --check \"**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,xml,yaml,yml}\"",
+    "validate:xml": "node scripts/check-xml.js",
+    "ci": "npm run prettier:verify && npm run validate:xml"
+  },
+  "devDependencies": {
+    "@prettier/plugin-xml": "^3.4.1",
+    "prettier": "^3.5.3",
+    "prettier-plugin-apex": "^2.2.6",
+    "fast-xml-parser": "^5.12.1"
+  },
+  "license": "MIT"
+}
