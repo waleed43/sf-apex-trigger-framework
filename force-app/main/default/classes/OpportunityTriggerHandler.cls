@@ -47,19 +47,19 @@ public inherited sharing class OpportunityTriggerHandler extends TriggerHandler 
     }
 
     private void handleWon(List<Opportunity> candidates) {
-        List<Opportunity> won = new List<Opportunity>();
+        List<Opportunity> wonOpps = new List<Opportunity>();
         for (Opportunity opp : candidates) {
             if (opp.StageName == WON) {
-                won.add(opp);
+                wonOpps.add(opp);
             }
         }
-        won = (List<Opportunity>) firstTimeOnly(won);
-        if (won.isEmpty()) {
+        wonOpps = (List<Opportunity>) firstTimeOnly(wonOpps);
+        if (wonOpps.isEmpty()) {
             return;
         }
 
         UnitOfWork uow = new UnitOfWork(new List<SObjectType>{ Account.SObjectType, Task.SObjectType });
-        for (Opportunity opp : won) {
+        for (Opportunity opp : wonOpps) {
             if (opp.AccountId != null) {
                 // registering the same Account twice merges into one update
                 uow.registerDirty(new Account(Id = opp.AccountId, Type = CUSTOMER_TYPE));
