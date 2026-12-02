@@ -4,6 +4,12 @@
 
 This is a small, dependency-free **trigger framework** for Salesforce. It gives you one trigger per object, a handler base class, three ways to **bypass** handlers, **recursion control**, a lightweight **Unit of Work**, and a **test data factory**. Two example handlers (Account and Opportunity) show the patterns in use.
 
+## Demo video
+
+[![Demo of sf-apex-trigger-framework](docs/demo/demo.gif)](docs/demo/demo.mp4)
+
+Click the preview to open the full 59 s walkthrough ([`docs/demo/demo.mp4`](docs/demo/demo.mp4)), recorded in a Salesforce Developer Edition org with clearly fake "Demo" data. Closes a Demo opportunity as Won and shows the Task and Account Type update from `OpportunityTriggerHandler`, plus the website normalised by `AccountTriggerHandler`.
+
 ## The problem
 
 As an org grows, objects collect several triggers with no guaranteed order. Logic gets copied between them, recursion bugs appear when a trigger updates a record that fires another trigger, and data migrations fail because there is no clean way to switch automation off. Tests end up inserting records just to reach one `if` statement.
