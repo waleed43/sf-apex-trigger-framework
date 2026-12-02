@@ -132,7 +132,7 @@ npm run prettier:verify   # Prettier with the Apex plugin (also a syntax check f
 npm run validate:xml      # all metadata XML well-formed
 ```
 
-This project has no Lightning Web Components, so there are no Jest tests. All behaviour is covered by Apex tests: `TriggerHandlerTest`, `UnitOfWorkTest`, `AccountTriggerHandlerTest` and `OpportunityTriggerHandlerTest`. They aim for high coverage of the framework classes and need an org to run.
+This project has no Lightning Web Components, so there are no Jest tests. All behaviour is covered by Apex tests: `TriggerHandlerTest`, `UnitOfWorkTest`, `AccountTriggerHandlerTest` and `OpportunityTriggerHandlerTest`. They need an org to run. In the demo org, all 30 pass with 99.3% coverage (see below).
 
 A GitHub Actions workflow that runs these checks is included at `ci/github-actions-ci.yml`. To enable it, move the file to `.github/workflows/`.
 
@@ -145,9 +145,27 @@ A GitHub Actions workflow that runs these checks is included at `ci/github-actio
 - Testing: unit tests with no DML via a fake context, a test data factory, bulk tests with limit assertions, and rollback tests
 - Tooling: Prettier with the Apex plugin and GitHub Actions
 
-## Screenshots and demo
+## Tested in a Developer Edition org
 
-This is a back-end framework, so the demo will be test-run output and coverage from a Developer Edition org, added after deployment. The code has not been deployed to an org yet. Apex tests are written but have not been run in an org, while formatting and metadata checks pass locally.
+Deployed with `sf project deploy start` to a free Salesforce Developer Edition org on 2 Dec 2026. The Apex tests were run there with `sf apex run test --code-coverage`:
+
+| Tests | Result      | Coverage of this project's classes and triggers |
+| ----- | ----------- | ----------------------------------------------- |
+| 30    | all passing | **99.3%** (301/303 lines)                       |
+
+![Apex test results](docs/screenshots/apex-test-results.png)
+
+## Screenshots
+
+These are from the demo org, with clearly fake "Demo" records.
+
+**OpportunityTriggerHandler:** closing a deal as Won set the Account type to _Customer - Direct_ and created the kick-off Task in one Unit of Work.
+
+![Closed Won opportunity with kick-off task](docs/screenshots/closed-won-opportunity.png)
+
+**AccountTriggerHandler:** the Website is normalised, and changing the Rating to Hot created exactly one follow-up Task.
+
+![Account with normalised website and follow-up task](docs/screenshots/account-handler.png)
 
 ## Licence
 
