@@ -8,7 +8,7 @@ This is a small, dependency-free **trigger framework** for Salesforce. It gives 
 
 [![Demo of sf-apex-trigger-framework](docs/demo/demo.gif)](docs/demo/demo.mp4)
 
-Click the preview to open the full 59 s walkthrough ([`docs/demo/demo.mp4`](docs/demo/demo.mp4)), recorded in a Salesforce Developer Edition org with clearly fake "Demo" data. Closes a Demo opportunity as Won and shows the Task and Account Type update from `OpportunityTriggerHandler`, plus the website normalised by `AccountTriggerHandler`.
+Click the preview to open the full 60 s walkthrough with English voiceover ([`docs/demo/demo.mp4`](docs/demo/demo.mp4); [transcript](docs/demo/narration.md)), recorded in a Salesforce Developer Edition org with clearly fake "Demo" data. Closes a Demo opportunity as Won and shows the Task and Account Type update from `OpportunityTriggerHandler`, plus the website normalised by `AccountTriggerHandler`.
 
 ## The problem
 
